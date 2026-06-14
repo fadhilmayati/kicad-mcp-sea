@@ -27,6 +27,9 @@ Thumbs.db
 .idea/
 *.iml
 
-# Project specific
+# Ignore PCB board files (avoid committing design files)
 *.kicad_pcb
 *.kicad_pro
+
+# Except test fixtures
+!/test/fixtures/*.kicad_pcb

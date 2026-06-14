@@ -62,3 +62,24 @@ This task was already partially completed by a previous run. Most doc files alre
 - No Python source files modified, no pyproject.toml/Makefile changes.
 - No commits made.
 - 248/248 tests pass after documentation changes.
+
+# Learnings
+
+## Task 15 — Community Release (2026-06-14)
+
+### Created
+- `.github/ISSUE_TEMPLATE/bug_report.md` — bug template with frontmatter labels=bug, sections: Description, Steps, Environment, Logs, Board file
+- `.github/ISSUE_TEMPLATE/feature_request.md` — feature template with frontmatter labels=enhancement, sections: Problem, Solution, Alternatives, Use case
+- `.github/ISSUE_TEMPLATE/fab_profile_request.md` — fab profile request template with frontmatter labels=fab-profile, sections: Fab name/location, Capabilities, Pricing, Contact, Source link
+- `fabs/CONTRIBUTING_FABS.md` — guide for submitting new fab profiles via PR, includes example JSON, validation steps, testing instructions, and checklist
+- `.gitignore` — Python-standard ignores: .venv, __pycache__, *.pyc, .ruff_cache, .pytest_cache, dist, build, *.egg-info, .benchmarks, .DS_Store + IDE files
+
+### Git
+- `git init` at project root (`/Users/del/projects/kicad-mcp-sea`)
+- Initial commit: `a08ac3c chore: community release — GitHub, plugin manager, demo`
+- 56 files tracked, working tree clean
+- No src/ or test/ files were modified
+
+### Notes
+- All 5 new files committed successfully alongside the pre-existing project files
+- No existing `.gitignore` was overwritten (it didn't exist before)

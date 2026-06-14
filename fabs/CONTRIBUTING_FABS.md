@@ -119,22 +119,73 @@ Verify that:
 1. Fork the repository.
 2. Commit your new `fabs/my-fab.json` file.
 3. Open a PR with the title `Add fab profile: <Fab Name>`.
-4. In the PR description, note that you've validated the profile against `schema.json`.
+4. Use the PR template below in your description.
 
 That's it — no Python code, no configuration changes, no database updates.
 
 ---
 
-## Validation Checklist
+## Data Sources
 
-Before submitting, confirm:
+Gather fab capability information from these sources:
 
-- [ ] `slug` matches the filename stem exactly.
-- [ ] All required fields are present (see schema).
-- [ ] `dfm_rules` contains **at least 5** entries.
-- [ ] The file passes `jsonschema.validate()` against `fabs/schema.json`.
-- [ ] Dimensional values are in **millimetres**.
-- [ ] No existing profile uses this slug.
+| Source Type | Examples | What to Look For |
+|---|---|---|
+| Official website | Fab's own product/capabilities page | Layer counts, min trace/space, drill sizes, board size limits |
+| Technical datasheet | PDF capability brochure | Detailed DFM limits, copper weight options, annular ring specs |
+| Online quoting tool | JLCPCB, PCBWay, AllPCB quote forms | Pricing structure, lead times, MOQ, board size constraints |
+| Email / phone inquiry | Direct contact with sales | Updated pricing, minimum order quantities, current lead times |
+| Manufacturer directory | PCB universe, EMSNow listings | Contact info, location, market segment |
+
+**Accuracy tips:**
+
+- Prefer **official published specs** over forum posts or third-party summaries.
+- If a capability is not explicitly stated, leave it out rather than guessing — the profile will still load, it just won't match those constraints.
+- When quoting pricing, note the **currency** (MYR is standard for SEA fabs) and **date** you obtained it — pricing changes.
+- For lead times, use **typical working days** under normal conditions, not expedited.
+
+---
+
+## PR Template
+
+Copy this checklist into your pull request description:
+
+```markdown
+### Fab Profile Submission
+
+**Fab:** <Fab Name>
+
+- [ ] JSON file created at `fabs/<slug>.json`
+- [ ] JSON is valid (`python3 -c "import json; json.load(open('fabs/<slug>.json'))"`)
+- [ ] Validated against schema (`fabs/schema.json`)
+- [ ] Slug matches filename stem
+- [ ] All capability thresholds filled from official source
+- [ ] Pricing data included (with source and currency)
+- [ ] Contact info verified (website reachable, email format correct)
+- [ ] `dfm_rules` contains all 5 required rule types
+
+**Source of capability data:** <link to datasheet / website / quote>
+**Currency:** <e.g. MYR, USD>
+**Pricing obtained:** <date>
+```
+
+---
+
+## Review Criteria
+
+Maintainers check the following when reviewing a fab profile PR:
+
+| Criterion | What We Verify |
+|---|---|
+| **Data accuracy** | Capability thresholds match the cited source — we spot-check against the fab's published specs |
+| **Source verification** | The datasheet / website link in the PR description is reachable and supports the values in the profile |
+| **Correct slug** | Slug matches `^[a-z0-9]+(-[a-z0-9]+)*$`, is unique, and matches the filename stem |
+| **Valid JSON** | File passes `json.load()` and `jsonschema.validate()` against `fabs/schema.json` |
+| **Complete DFM rules** | All 5 rule types (`track_width`, `clearance`, `drill_size`, `annular_width`, `copper_weight`) are present |
+| **Unit consistency** | All dimensional values in millimetres, copper weights in oz/ft² |
+| **No code changes** | Only the new `fabs/<slug>.json` file is added — no modifications to Python sources, existing profiles, or configuration |
+
+If anything is missing or unclear, a maintainer will tag the issue with `needs-info` and explain what to fix.
 
 ---
 
