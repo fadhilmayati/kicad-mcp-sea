@@ -1,0 +1,17 @@
+=== kicad-mcp-sea PyPI Packaging Evidence ===
+Task: 13 - PyPI packaging + KiCad Plugin Manager integration
+Date: 2026-06-14
+
+--- pip install (no-deps) ---
+$ pip install --no-deps dist/kicad_mcp_sea-0.1.0-py3-none-any.whl
+Installing collected packages: kicad-mcp-sea
+Successfully installed kicad-mcp-sea-0.1.0
+
+--- CLI serve --help ---
+$ kicad-mcp-sea serve --help
+usage: kicad-mcp-sea serve [-h] [--host HOST] [--port PORT]
+
+options:
+  -h, --help   show this help message and exit
+  --host HOST  Bind address (default: 127.0.0.1)
+  --port PORT  Listen port (default: 8080)

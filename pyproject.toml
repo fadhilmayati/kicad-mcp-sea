@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kicad-mcp-sea"
+version = "0.1.0"
+description = "KiCad PCB manufacturing audit via MCP + Ollama — IPC rules engine for SEA fabs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "kiedma"}]
+keywords = ["kicad", "mcp", "pcb-manufacturing", "dfm", "malaysia", "electronics", "eda", "pcb-design"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Operating System :: OS Independent",
+    "Natural Language :: English",
+    "Natural Language :: Malay",
+]
+
+dependencies = [
+    "fastmcp>=2.0",
+    "kicad-python>=0.7",
+    "httpx>=0.27",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "pytest-benchmark>=4",
+    "ruff>=0.5",
+    "mypy>=1.8",
+]
+
+[project.scripts]
+kicad-mcp-sea = "kicad_mcp_sea.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/kiedma/kicad-mcp-sea"
+Source = "https://github.com/kiedma/kicad-mcp-sea"
+"Bug Tracker" = "https://github.com/kiedma/kicad-mcp-sea/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

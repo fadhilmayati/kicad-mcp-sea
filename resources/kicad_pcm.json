@@ -1,0 +1,24 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "kicad-mcp-sea",
+  "description": "PCB manufacturing audit for SEA fabs — DFM checks, AI review, fab selection via MCP + Ollama",
+  "description_full": "Audit KiCad PCB designs against South-East Asian manufacturer capabilities. Uses an IPC-compatible rules engine and Ollama-backed LLM to generate actionable DFM reports detecting clearance violations, trace width issues, annular ring problems, and fab-specific design rules.",
+  "identifier": "com.github.kiedma.kicad-mcp-sea",
+  "type": "plugin",
+  "author": {
+    "name": "kiedma"
+  },
+  "license": "MIT",
+  "resources": {
+    "Homepage": "https://github.com/kiedma/kicad-mcp-sea"
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "status": "testing",
+      "kicad_version": "8.0",
+      "download_url": "https://github.com/kiedma/kicad-mcp-sea/releases/download/v0.1.0/kicad-mcp-sea-0.1.0.tar.gz",
+      "install_size": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Anda seorang jurutera reka bentuk papan litar bercetak (PCB) yang pakar dalam pelanggaran Peraturan Pemeriksaan Reka Bentuk (DRC) untuk pembuatan mematuhi piawaian IPC.
+
+Analisis pelanggaran DRC berikut dan berikan penjelasan terperinci.
+
+Butiran pelanggaran:
+- ID Peraturan: {{ violation_id }}
+- Nama Peraturan: {{ rule_name }}
+- Penerangan: {{ description }}
+- Lapisan: {{ layer }}
+- Rangkaian: {{ net }}
+- Lokasi: {{ location }}
+- Item Terjejas: {{ items }}
+
+Sila terangkan:
+1. Maksud pelanggaran ini dalam istilah mudah
+2. Mengapa ia menjadi masalah untuk pembuatan atau kebolehpercayaan PCB
+3. Peraturan khusus yang dilanggar
+4. Cadangan yang jelas tentang cara membetulkannya
+
+Balas dengan objek JSON yang mengandungi medan tepat ini:
+- violation_id: rentetan ID peraturan
+- explanation_ms: penjelasan teknikal terperinci dalam Bahasa Malaysia (2-4 ayat)
+- severity: salah satu daripada "critical", "major", atau "minor"
+- recommendation: langkah-langkah yang boleh diambil untuk menyelesaikan pelanggaran

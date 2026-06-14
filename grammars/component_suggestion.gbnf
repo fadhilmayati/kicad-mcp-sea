@@ -1,0 +1,32 @@
+# GBNF grammar for component suggestion output
+# Constrains LLM to produce valid JSON with component replacement suggestions
+#
+# Expected JSON structure:
+# {
+#   "component": "Resistor R1",
+#   "manufacturer": "Yageo",
+#   "alternatives": [
+#     "Panasonic ERJ-6ENF1002V",
+#     "Vishay CRCW060310K0FKEA",
+#     "KOA RK73B2BTTD1002J"
+#   ],
+#   "notes": "0402 package, 10kOhm ±1%"
+# }
+
+root                ::= "{" space component-kv "," space manufacturer-kv "," space alternatives-kv "," space notes-kv "}" space
+
+component-kv        ::= "\"component\"" space ":" space component-value
+component-value     ::= "\"" (char | [0-9a-zA-Z .\-/#])+ "\"" space
+
+manufacturer-kv     ::= "\"manufacturer\"" space ":" space manufacturer-value
+manufacturer-value  ::= "\"" (char | [0-9a-zA-Z .\-/#])* "\"" space
+
+alternatives-kv     ::= "\"alternatives\"" space ":" space alternatives-array
+alternatives-array  ::= "[" space (alternative-item ("," space alternative-item)*)? "]" space
+alternative-item    ::= "\"" (char | [0-9a-zA-Z .\-/#])+ "\"" space
+
+notes-kv            ::= "\"notes\"" space ":" space notes-value
+notes-value         ::= "\"" (char | [0-9a-zA-Z .\-/#(),;:])* "\"" space
+
+char                ::= [^"\\\x7F\x00-\x1F] | [\\] (["\\bfnrt] | "u" [0-9a-fA-F]{4})
+space               ::= | " " | "\n" [ \t]{0,20}

@@ -1,0 +1,12 @@
+=== kicad-mcp-sea PCM Manifest Validation ===
+Task: 13 - PyPI packaging + KiCad Plugin Manager integration
+Date: 2026-06-14
+
+$ python3 -c "import json; json.load(open('resources/kicad_pcm.json')); print('valid')"
+valid
+
+Manifest: resources/kicad_pcm.json
+Schema: https://go.kicad.org/pcm/schemas/v1
+Identifier: com.github.kiedma.kicad-mcp-sea
+Type: plugin
+Version: 0.1.0 (status: testing)

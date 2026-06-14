@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kicad-mcp-sea.example.com/schemas/fab-profile.json",
+  "title": "Fab Profile",
+  "description": "Schema for a PCB fabrication house (fab) profile used by KiCad MCP SEA. Profiles are standalone JSON files — add new fabs by dropping a file into fabs/.",
+  "type": "object",
+  "properties": {
+    "fab_name": {
+      "type": "string",
+      "description": "Full name of the fabrication house (e.g. 'GUH PCB Sdn Bhd')."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "URL-safe identifier used to reference this fab in code and filenames (e.g. 'guh'). Must match [a-z0-9]+(-[a-z0-9]+)*."
+    },
+    "location": {
+      "type": "string",
+      "description": "City or district where the fab is headquartered (e.g. 'Penang')."
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Country of the fab (e.g. 'Malaysia')."
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Technical capabilities of the fabrication house.",
+      "properties": {
+        "max_layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum number of PCB layers the fab can produce."
+        },
+        "min_trace_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum trace width in millimetres."
+        },
+        "min_space_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum spacing between tracks in millimetres."
+        },
+        "min_drill_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum drill hole diameter in millimetres."
+        },
+        "min_annular_ring_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum annular ring (pad wall) width in millimetres."
+        },
+        "max_board_size_mm": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "Maximum PCB dimensions as [width, height] in millimetres."
+        },
+        "copper_weight_oz": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 1,
+          "description": "Available copper weights in ounces per square foot (e.g. [0.5, 1, 2, 3])."
+        }
+      },
+      "required": [
+        "max_layers",
+        "min_trace_mm",
+        "min_space_mm",
+        "min_drill_mm",
+        "min_annular_ring_mm",
+        "max_board_size_mm",
+        "copper_weight_oz"
+      ],
+      "additionalProperties": false
+    },
+    "dfm_rules": {
+      "type": "array",
+      "description": "Design for Manufacturability (DFM) rules the fab enforces. Add one entry per distinct constraint type; use min/max fields for numeric ranges.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_name": {
+            "type": "string",
+            "description": "Name of the DFM rule. Must be one of the recognised types.",
+            "enum": [
+              "track_width",
+              "clearance",
+              "drill_size",
+              "annular_width",
+              "copper_weight"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "description": "How severely the rule is enforced.",
+            "enum": ["error", "warning", "info"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the rule and its limits."
+          },
+          "min": {
+            "type": "number",
+            "description": "Minimum value for this rule (e.g. minimum track width). Omit if not applicable."
+          },
+          "max": {
+            "type": "number",
+            "description": "Maximum value for this rule (e.g. maximum copper weight). Omit if not applicable."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit for min/max values (e.g. 'mm', 'oz'). Omit if the unit is implied."
+          }
+        },
+        "required": ["rule_name", "severity", "description"],
+        "additionalProperties": false
+      },
+      "minItems": 5,
+      "uniqueItems": true
+    },
+    "pricing": {
+      "type": "object",
+      "description": "Pricing information for this fabrication house.",
+      "properties": {
+        "setup_cost": {
+          "type": "number",
+          "minimum": 0,
+          "description": "One-time setup / tooling cost in MYR (or local currency)."
+        },
+        "per_cm2_cost": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Cost per square centimetre of PCB area."
+        },
+        "min_order_qty": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum order quantity in number of boards."
+        },
+        "lead_time_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Typical lead time in working days."
+        }
+      },
+      "required": ["setup_cost", "per_cm2_cost", "min_order_qty", "lead_time_days"],
+      "additionalProperties": false
+    },
+    "contact": {
+      "type": "object",
+      "description": "Contact information for the fabrication house.",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "Phone number including country code."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address for inquiries."
+        },
+        "website": {
+          "type": "string",
+          "format": "uri",
+          "description": "Website URL."
+        }
+      },
+      "required": ["phone", "email", "website"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "fab_name",
+    "slug",
+    "location",
+    "country",
+    "capabilities",
+    "dfm_rules",
+    "pricing",
+    "contact"
+  ],
+  "additionalProperties": false
+}

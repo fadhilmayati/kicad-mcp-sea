@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kicad-mcp-sea": {
+      "command": "kicad-mcp-sea",
+      "args": ["serve", "--port", "8080"],
+      "env": {}
+    }
+  }
+}

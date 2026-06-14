@@ -1,0 +1,40 @@
+# GBNF grammar for bulk DRC explanation output (JSON array of 1-5 violations)
+#
+# Expected JSON structure:
+# [
+#   {
+#     "violation_id": "DRC-001",
+#     "explanation_en": "Explanation text in English",
+#     "explanation_ms": "Penjelasan dalam Bahasa Malaysia",
+#     "severity": "critical",
+#     "recommendation": "Recommended fix"
+#   },
+#   ...
+# ]
+
+root    ::= "[" space items "]"
+items   ::= singleItem | twoItems | threeItems | fourItems | fiveItems
+singleItem ::= item
+twoItems   ::= item "," space item
+threeItems ::= item "," space item "," space item
+fourItems  ::= item "," space item "," space item "," space item
+fiveItems  ::= item "," space item "," space item "," space item "," space item
+
+item    ::= "{" space violation-id-kv "," space explanation-en-kv "," space explanation-ms-kv "," space severity-kv "," space recommendation-kv "}" space
+
+violation-id-kv    ::= "\"violation_id\"" space ":" space violation-id
+violation-id       ::= "\"" (alphanumeric | "-" | "_" | ".")+ "\"" space
+
+explanation-en-kv ::= "\"explanation_en\"" space ":" space explanation-text
+explanation-ms-kv ::= "\"explanation_ms\"" space ":" space explanation-text
+explanation-text  ::= "\"" (char | [.,!?;:'"()\-])* "\"" space
+
+severity-kv       ::= "\"severity\"" space ":" space severity-value
+severity-value    ::= ("\"critical\"" | "\"major\"" | "\"minor\"") space
+
+recommendation-kv ::= "\"recommendation\"" space ":" space recommendation-text
+recommendation-text ::= "\"" (char | [.,!?;:'"()\-])* "\"" space
+
+char              ::= [^"\\\x7F\x00-\x1F] | [\\] (["\\bfnrt] | "u" [0-9a-fA-F]{4})
+alphanumeric      ::= [0-9a-zA-Z]
+space             ::= | " " | "\n" [ \t]{0,20}
