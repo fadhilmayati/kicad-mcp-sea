@@ -1,0 +1,13 @@
+=== Scenario 5: PCM Manifest Valid ===
+
+Command: python3 -c "import json; json.load(open('resources/kicad_pcm.json')); print('valid')"
+Output: valid
+Identifier: com.github.kiedma.kicad-mcp-sea
+Version: 0.1.0
+
+File resources/kicad_pcm.json:
+- Valid PCM v1 schema ($schema: https://go.kicad.org/pcm/schemas/v1)
+- Valid JSON (parsed without errors)
+- Contains required fields: name, description, identifier, type, author, license, versions
+
+STATUS: PASS

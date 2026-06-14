@@ -151,23 +151,6 @@ def _cache_ai_put(key: tuple, value: dict) -> None:
         _ai_cache.popitem(last=False)
 
 
-def _run_async(coro) -> Any:
-    """Run an async coroutine synchronously.
-
-    Creates a new event loop if none exists; reuses the current one if
-    it's already running (used by MCP servers that operate on a live
-    loop internally).
-    """
-    try:
-        loop = asyncio.get_event_loop()
-        if loop.is_closed():
-            raise RuntimeError
-    except RuntimeError:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-    return loop.run_until_complete(coro)
-
-
 async def _enrich_with_ai(
     violations_detail: list[dict[str, Any]],
     language: str,

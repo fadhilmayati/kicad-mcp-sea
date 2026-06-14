@@ -1,0 +1,13 @@
+=== Scenario 1: PyPI Build Verification ===
+
+Command: python -m build
+Result: Successfully built kicad_mcp_sea-0.1.0.tar.gz and kicad_mcp_sea-0.1.0-py3-none-any.whl
+
+dist/ contents:
+-rw-r--r--  1 del  staff    41K Jun 14 08:35 kicad_mcp_sea-0.1.0-py3-none-any.whl
+-rw-r--r--  1 del  staff    72K Jun 14 08:35 kicad_mcp_sea-0.1.0.tar.gz
+
+Notes: Setuptools deprecation warnings about license field (cosmetic, no build failure)
+Both .tar.gz and .whl produced in dist/
+
+STATUS: PASS

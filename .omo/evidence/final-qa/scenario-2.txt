@@ -1,0 +1,17 @@
+=== Scenario 2: CLI Smoke Test ===
+
+Command: pip install --no-deps --force-reinstall dist/kicad_mcp_sea-0.1.0-py3-none-any.whl
+Result: Successfully installed kicad-mcp-sea-0.1.0
+
+Command: kicad-mcp-sea serve --help
+Output:
+usage: kicad-mcp-sea serve [-h] [--host HOST] [--port PORT]
+
+options:
+  -h, --help   show this help message and exit
+  --host HOST  Bind address (default: 127.0.0.1)
+  --port PORT  Listen port (default: 8080)
+
+Verification: --host and --port options are both present in help text.
+
+STATUS: PASS

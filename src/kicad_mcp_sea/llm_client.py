@@ -19,7 +19,7 @@ _DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 _DEFAULT_MODEL = "qwen2.5:7b"
 
 # --- Paths ---
-_GRAMMAR_DIR = Path(__file__).resolve().parent.parent.parent / "grammars"
+_GRAMMAR_DIR = Path(__file__).resolve().parent / "grammars"
 _PROMPT_DIR = Path(__file__).resolve().parent / "prompts"
 
 
@@ -89,7 +89,7 @@ class LLMClient:
         model: str | None = None,
         timeout: float = 30.0,
     ) -> None:
-        self.host = (host or os.getenv("OLLAMA_HOST", _DEFAULT_OLLAMA_HOST)).rstrip(
+        self.host = str(host or os.getenv("OLLAMA_HOST", _DEFAULT_OLLAMA_HOST)).rstrip(
             "/"
         )
         self.model = model or os.getenv("OLLAMA_MODEL", _DEFAULT_MODEL)

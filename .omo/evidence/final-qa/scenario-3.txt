@@ -1,0 +1,24 @@
+=== Scenario 3: Dry Run — All 6 Tools ===
+
+Tools tested with dry_run=True:
+1. analyze_board(board_path="dummy.kicad_pcb", dry_run=True)
+   - Result: {"success": true, "data": {"dry_run": true, "tool": "analyze_board", ...}, "error": null}
+
+2. run_dfm(board_path="dummy.kicad_pcb", fab_slug="guh", dry_run=True)
+   - Result: {"success": true, "data": {"dry_run": true, "tool": "run_dfm", ...}, "error": null}
+
+3. generate_fab_report(board_path="dummy.kicad_pcb", fab_slug="guh", dry_run=True)
+   - Result: {"success": true, "data": {"dry_run": true, "tool": "generate_fab_report", ...}, "error": null}
+
+4. ai_review(board_path="dummy.kicad_pcb", fab_slug="guh", dry_run=True) (async)
+   - Result: {"success": true, "data": {"dry_run": true, "tool": "ai_review", ...}, "error": null}
+
+5. select_best_fab(board_path="dummy.kicad_pcb", dry_run=True)
+   - Result: {"success": true, "data": {"dry_run": true, "tool": "select_best_fab", ...}, "error": null}
+
+6. crossref_bom(board_path="dummy.kicad_pcb", distributor="gennex", dry_run=True)
+   - Result: {"success": true, "data": {"dry_run": true, "tool": "crossref_bom", ...}, "error": null}
+
+Result: 6/6 PASS — All tools accept dry_run=True and return a valid plan response.
+
+STATUS: PASS

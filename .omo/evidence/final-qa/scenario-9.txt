@@ -1,0 +1,10 @@
+=== Scenario 9: License ===
+
+File: LICENSE
+First line: "MIT License"
+Copyright: Copyright (c) 2026 kiedma
+
+Full license text (21 lines) with standard MIT permission notice.
+Also confirmed in pyproject.toml: license = {text = "MIT"}
+
+STATUS: PASS

@@ -41,6 +41,12 @@ dev = [
     "mypy>=1.8",
 ]
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kicad_mcp_sea = ["fabs/*.json", "grammars/*.gbnf", "prompts/**/*.txt"]
+
 [project.scripts]
 kicad-mcp-sea = "kicad_mcp_sea.__main__:main"
 

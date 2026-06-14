@@ -1,0 +1,15 @@
+=== Scenario 4: Consistent Response Envelope ===
+
+Verified that all tools return the format: {"success": bool, "data": ..., "error": ...}
+
+Success envelope (dry_run=True):
+  All 6 tools returned: {"success": true, "data": {...}, "error": null}
+
+Error envelope (crossref_bom with nonexistent file):
+  {"success": false, "data": null, "error": "Board file not found: nonexistent.kicad_pcb"}
+
+Both success and error paths use the consistent {success, data, error} envelope.
+The _ok() and _err() helper functions ensure uniform structure.
+The _safe_call decorator catches exceptions and wraps them in the envelope.
+
+STATUS: PASS

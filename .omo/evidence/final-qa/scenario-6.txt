@@ -1,0 +1,22 @@
+=== Scenario 6: DFM Rules — 5 Types ===
+
+Verified in src/kicad_mcp_sea/dfm_engine.py lines 27-33:
+
+_DRC_TYPE_TO_RULE: dict[str, str] = {
+    "track_width": "track_width",
+    "clearance": "clearance",
+    "drill_size": "drill_size",
+    "annular_width": "annular_width",
+    "copper_weight": "copper_weight",
+}
+
+All 5 required rule types present:
+1. track_width   → track_width (min_trace_mm capability)
+2. clearance     → clearance (min_space_mm capability)
+3. drill_size    → drill_size (min_drill_mm capability)
+4. annular_width → annular_width (min_annular_ring_mm capability)
+5. copper_weight → copper_weight (copper_weight_oz capability)
+
+_DFM_RULE_TO_CAP_KEY mapping also confirms capability lookups.
+
+STATUS: PASS

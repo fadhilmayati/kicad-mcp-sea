@@ -1,0 +1,19 @@
+=== Scenario 7: Evidence Files ===
+
+Existing evidence files in .omo/evidence/:
+  task-13-pcm-valid.txt
+  task-13-pip-install.txt
+
+New evidence files created in .omo/evidence/final-qa/:
+  scenario-1.txt  — Build verification
+  scenario-2.txt  — CLI smoke test
+  scenario-3.txt  — Dry run all 6 tools
+  scenario-4.txt  — Response envelope
+  scenario-5.txt  — PCM manifest
+  scenario-6.txt  — DFM rules
+  scenario-7.txt  — Evidence files (this file)
+  scenario-8.txt  — Placeholder check
+  scenario-9.txt  — License
+  scenario-10.txt — Badges
+
+STATUS: PASS

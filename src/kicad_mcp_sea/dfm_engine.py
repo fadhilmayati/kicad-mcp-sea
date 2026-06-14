@@ -16,8 +16,8 @@ from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
-# Path to the fabs/ directory at the project root
-_FABS_DIR = Path(__file__).resolve().parent.parent.parent / "fabs"
+# Path to the fabs/ directory (inside the package)
+_FABS_DIR = Path(__file__).resolve().parent / "fabs"
 
 # ---------------------------------------------------------------------------
 # DRC violation type → DFM rule name mapping

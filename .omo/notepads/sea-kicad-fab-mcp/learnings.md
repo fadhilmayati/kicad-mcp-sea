@@ -83,3 +83,22 @@ This task was already partially completed by a previous run. Most doc files alre
 ### Notes
 - All 5 new files committed successfully alongside the pre-existing project files
 - No existing `.gitignore` was overwritten (it didn't exist before)
+
+## Task F2 — Code Quality Review (2026-06-14)
+
+### Results
+- **Lint**: PASS — `ruff check src/ test/` zero errors
+- **Tests**: PASS — 248/248 passed
+- **Types**: FAIL — 115 mypy errors across 5 files (board_reader.py: 49, fab_selector.py: 10, llm_client.py: 3, server.py: 51, distributors/__init__.py: 2). Majority are kipy stub incompleteness and untyped decorator warnings — expected with `ignore_missing_imports` + partial third-party stubs.
+- **Offline**: PASS — only `llm_client.py` uses `httpx` (expected). No `requests`, `urllib`, or `socket` in core modules.
+- **VERDICT**: REJECT (types fail)
+
+### Key findings
+1. **board_reader.py**: Heavy use of legacy typing (`Dict`, `List`, `Optional`, `Sequence` from `typing`) despite `from __future__ import annotations` — 60+ ruff UP autofixes available. `import re` is duplicated between server.py and dfm_engine.py (local in dfm_engine.py:269). The try/except/continue pattern for each serialization section is repetitive but clearly intentional as defensive IPC wrapper code.
+2. **fab_selector.py**: 10 functions missing type arguments for `dict` (e.g., `def _board_value(board: dict, ...)` should be `dict[str, Any]`).
+3. **server.py**: `@_safe_call` decorator lacks type annotation → 6 `untyped-decorator` mypy errors. `_run_async()` uses `asyncio.get_event_loop()` + `loop.run_until_complete()` — documented asyncio anti-pattern but intentional for MCP lifecycle. `idx` unused loop variable in `_match_component` (line 344).
+4. **llm_client.py**: 3 `# noqa: BLE001` suppressing broad exception catch. `_parse_json_dict` returns `Any` from `json.loads` — needs cast. `host` param has `| None` but uses `.rstrip("/")` which fails on None.
+5. **fab_report.py**: Uses absolute import `from kicad_mcp_sea.dfm_engine import DFMEngine` instead of relative `from .dfm_engine import DFMEngine` (inconsistent with server.py).
+6. **dfm_engine.py**: `import re` is local inside `_extract_measured_value` (line 269) — should be top-level. `open(path, "r")` uses unnecessary mode argument (UP015).
+7. **board_reader.py**: 5 `try/except/pass` blocks in `_serialize_title_block` could use `contextlib.suppress`.
+8. **bulk vs single caching**: `_enrich_with_ai` in server.py caches by `(vtype, details, language, model)` for bulk results but uses both `cached_hits` and `cached_misses` + `failed` counts — ai_status line 278 counts `cached_misses` as `len(batch_indices) - failed_count` which conflates misses with successes.

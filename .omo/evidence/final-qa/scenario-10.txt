@@ -1,0 +1,13 @@
+=== Scenario 10: Badges in README ===
+
+Command: grep -c 'img.shields.io' README.md
+Output: 3
+
+Badges found in README.md:
+1. [![Python](https://img.shields.io/badge/python-3.11%2B-blue?logo=python)](https://python.org)
+2. [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+3. [![Build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/kiedma/kicad-mcp-sea)
+
+All 3 are shield.io badge links. Requirement: at least 3 badges.
+
+STATUS: PASS
